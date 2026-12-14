@@ -3,11 +3,13 @@ title: Production AI Agent with RAG + Evaluation
 emoji: 🤖
 colorFrom: blue
 colorTo: green
-sdk: docker
-app_port: 7860
+sdk: gradio
+sdk_version: 6.33.0
+app_file: app.py
+python_version: 3.12
 pinned: false
 license: mit
-short_description: Grounded RAG agent with citations, refusal, guardrails and evaluation
+short_description: Grounded RAG agent with citations, refusal and evaluation
 ---
 
 # Production AI Agent with RAG + Evaluation
@@ -16,7 +18,7 @@ A production-style AI agent that answers questions **only from provided document
 
 **Runs with no API key.** A recruiter can clone it, run one command, and see it work. An OpenAI-compatible LLM can be enabled later through environment variables — it is optional, never required.
 
-> **Live demo:** _coming soon — Hugging Face Space link will be added here once published. Until then, run locally below (one command, no API key)._
+> **Live demo:** [huggingface.co/spaces/Xahidian/production-ai-agent-rag-eval](https://huggingface.co/spaces/Xahidian/production-ai-agent-rag-eval) — ask a question, see the cited answer, or try an unknown question to see it refuse. No account or API key needed.
 
 > Built by Md Zahid — Doctoral Researcher at LUT University (AI & software testing), connecting PhD work on AI agents and evaluation with production engineering practice: APIs, guardrails, tests, Docker, and CI.
 
@@ -76,6 +78,13 @@ Response (abridged):
   "latency_ms": 0.71,
   "trace": ["guardrail:check", "retrieve:tfidf", "generate:extractive", "verify:citations_attached"]
 }
+```
+
+Or run the Gradio demo (the Hugging Face Space entry point, same agent logic):
+
+```bash
+python app.py
+# Open the local Gradio URL printed in the terminal
 ```
 
 Or with Docker:
@@ -139,6 +148,7 @@ Copy `.env.example` to `.env` and set `LLM_API_KEY` (plus optional `LLM_BASE_URL
 ## Project structure
 
 ```text
+app.py          Gradio wrapper (Hugging Face Space) reusing the same agent logic
 app/            FastAPI app, agent orchestration, TF-IDF retriever, guardrails
 data/docs/      Sample company documents (remote work, expenses, security, onboarding, support SLA)
 eval/           Labelled dataset + evaluation runner with quality gates
