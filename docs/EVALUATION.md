@@ -1,0 +1,2 @@
+# Evaluation
+Dataset: `eval/dataset.jsonl` (12 cases: 10 answerable, 1 unknown, 1 prompt injection). Metrics: retrieval recall@3, keyword answer accuracy, refusal accuracy, mean latency. Run `python eval/run_eval.py`; it writes `eval/results.json` and exits non-zero below quality gates (recall@3 >= 0.90, refusal accuracy = 1.00). This is a small smoke/regression set over sample documents, not a production benchmark. Next steps: larger labelled set, faithfulness scoring, adversarial cases, and LLM-as-judge with human spot checks.
